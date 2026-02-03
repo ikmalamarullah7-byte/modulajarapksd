@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malsensei Otomod - Modul Ajar Struktur Lengkap</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;700;800&display=swap');
+        
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .font-heading { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); }
+        
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; padding: 0 !important; margin: 0 !important; }
+            .print-area { 
+                box-shadow: none !important; 
+                border: none !important; 
+                width: 100% !important; 
+                max-width: 100% !important; 
+                margin: 0 !important; 
+                padding: 1cm !important; 
+            }
+            .page-break { page-break-before: always; margin-top: 1cm; }
+            .modul-table td, .modul-table th { border: 1px solid #000 !important; }
+            .bg-slate-50 { background-color: #f1f5f9 !important; -webkit-print-color-adjust: exact; }
+            .section-title { 
+                background-color: #1e293b !important; 
+                color: #fff !important; 
+                -webkit-print-color-adjust: exact; 
+                print-color-adjust: exact;
+            }
+        }
+
+        .modul-table { border-collapse: collapse; width: 100%; margin-bottom: 1rem; }
+        .modul-table td, .modul-table th { border: 1px solid #e2e8f0; padding: 10px 14px; vertical-align: top; line-height: 1.6; font-size: 13px; text-align: justify; }
+        .loader { border-top-color: #4f46e5; animation: spinner 0.8s linear infinite; }
+        @keyframes spinner { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        
+        .section-title { background-color: #1e293b; color: white; padding: 4px 12px; font-weight: 800; font-size: 12px; display: inline-block; margin-bottom: 12px; border-radius: 4px; text-transform: uppercase; letter-spacing: 1px; }
+        .sub-section-title { color: #4338ca; font-weight: 800; font-size: 11px; text-transform: uppercase; margin-bottom: 8px; border-bottom: 2px solid #e0e7ff; display: block; padding-bottom: 2px; }
+        
+        .ai-content { line-height: 1.7; text-align: justify; }
+        .ai-content ul, .ai-content ol { text-align: left; list-style-position: inside; }
+        
+        .badge-deep { background-color: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: bold; border: 1px solid #bae6fd; }
+    </style>
+</head>
+<body class="text-slate-900">
+
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50 no-print">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="gradient-bg p-2 rounded-xl shadow-lg">
+                    <i class="fas fa-file-invoice text-white"></i>
+                </div>
+                <span class="text-xl font-extrabold tracking-tight text-slate-900 font-heading">Otomod <span class="text-indigo-600">Pro</span></span>
+            </div>
+            <div class="flex items-center gap-3">
+                <span id="apiStatus" class="text-[10px] font-bold bg-green-50 text-green-700 px-3 py-1 rounded-full uppercase tracking-widest border border-green-100">8 Dimensi Lulusan Active</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-6 py-8 no-print">
+        <div class="bg-white rounded-[2.5rem] p-10 shadow-2xl border border-slate-100 mb-8">
+            <h2 class="text-3xl font-black font-heading text-slate-800 mb-8 flex items-center gap-4">
+                <i class="fas fa-edit text-indigo-600"></i> Form Modul Ajar
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+                <div class="space-y-2">
+                    <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-1">Nama Penyusun</label>
+                    <input type="text" id="namaGuru" placeholder="Nama Lengkap & Gelar" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-5 py-3.5 outline-none focus:ring-2 focus:ring-indigo-500 font-medium transition">
+                </div>
+                <div class="space-y-2">
+                    <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-1">Instansi / Sekolah</label>
+                    <input type="text" id="namaSD" placeholder="Nama Sekolah" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-5 py-3.5 outline-none focus:ring-2 focus:ring-indigo-500 font-medium transition">
+                </div>
+                <div class="space-y-2">
+                    <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-1">Mata Pelajaran</label>
+                    <select id="mapel" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-5 py-3.5 outline-none focus:ring-2 focus:ring-indigo-500 font-bold transition">
+                        <option>IPAS</option>
+                        <option>Matematika</option>
+                        <option>Bahasa Indonesia</option>
+                        <option>Pendidikan Pancasila</option>
+                        <option>PJOK</option>
+                        <option>Seni Budaya</option>
+                    </select>
+                </div>
+                <div class="space-y-2">
+                    <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-1">Topik Utama</label>
+                    <input type="text" id="materi" placeholder="Apa materi hari ini?" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-5 py-3.5 outline-none focus:ring-2 focus:ring-indigo-500 font-black transition">
+                </div>
+                <div class="space-y-2">
+                    <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-1">Fase / Kelas</label>
+                    <select id="kelasSemester" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-5 py-3.5 outline-none focus:ring-2 focus:ring-indigo-500 font-medium transition">
+                        <option value="Fase C / Kelas 6">Fase C / Kelas 6</option>
+                        <option value="Fase C / Kelas 5">Fase C / Kelas 5</option>
+                        <option value="Fase B / Kelas 4">Fase B / Kelas 4</option>
+                    </select>
+                </div>
+                <div class="space-y-2">
+                    <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-1">Model Pembelajaran</label>
+                    <select id="modelBelajar" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-5 py-3.5 outline-none focus:ring-2 focus:ring-indigo-500 font-bold transition text-indigo-700">
+                        <option value="Problem Based Learning (PBL)">Problem Based Learning (PBL)</option>
+                        <option value="Project Based Learning (PjBL)">Project Based Learning (PjBL)</option>
+                        <option value="Inquiry Learning">Inquiry Learning</option>
+                        <option value="Discovery Learning">Discovery Learning</option>
+                        <option value="Cooperative Learning">Cooperative Learning</option>
+                    </select>
+                </div>
+                <div class="space-y-2">
+                    <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-1">Tahun Pelajaran</label>
+                    <input type="text" id="tahunPelajaran" value="2025/2026" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-5 py-3.5 outline-none focus:ring-2 focus:ring-indigo-500 font-medium transition">
+                </div>
+                <div class="space-y-2">
+                    <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-1">Alokasi Waktu</label>
+                    <input type="text" id="alokasiWaktu" value="2 JP (2 x 35 Menit)" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-5 py-3.5 outline-none focus:ring-2 focus:ring-indigo-500 font-medium transition">
+                </div>
+            </div>
+
+            <button onclick="generateModul()" id="btnGenerate" class="w-full mt-10 gradient-bg text-white font-black py-5 rounded-3xl hover:shadow-2xl transition transform active:scale-[0.98] flex items-center justify-center gap-4 text-xl">
+                <i class="fas fa-wand-magic-sparkles"></i> GENERATE MODUL LENGKAP
+            </button>
+            
+            <div id="errorLog" class="hidden mt-6 p-4 bg-red-50 border border-red-100 rounded-2xl text-red-600 text-xs font-mono"></div>
+        </div>
+
+        <div id="processing" class="hidden text-center py-20">
+            <div class="loader ease-linear rounded-full border-4 border-t-4 border-slate-200 h-16 w-16 mb-6 mx-auto"></div>
+            <h3 id="loadStatus" class="text-xl font-black font-heading text-slate-800">Menyusun Modul...</h3>
+            <p id="loadDetail" class="text-slate-500 mt-2 text-sm">Mengintegrasikan 8 Dimensi Profil Lulusan.</p>
+        </div>
+    </main>
+
+    <div id="result" class="hidden max-w-[210mm] mx-auto px-4 pb-24">
+        <div class="flex items-center justify-end gap-3 mb-6 no-print">
+            <button onclick="saveAsPDF()" class="bg-indigo-600 text-white px-8 py-4 rounded-2xl font-bold hover:bg-indigo-700 transition shadow-xl flex items-center gap-3">
+                <i class="fas fa-file-pdf"></i> SIMPAN PDF
+            </button>
+            <button onclick="window.print()" class="bg-slate-900 text-white px-8 py-4 rounded-2xl font-bold hover:bg-black transition shadow-xl flex items-center gap-3">
+                <i class="fas fa-print"></i> CETAK
+            </button>
+        </div>
+        
+        <div class="bg-white p-[1.5cm] shadow-2xl print-area mx-auto text-slate-900" id="modulContent"></div>
+    </div>
+
+    <script>
+        const apiKey = ""; 
+
+        function saveAsPDF() {
+            const element = document.getElementById('modulContent');
+            const materi = document.getElementById('materi').value || "Modul_Ajar";
+            const opt = {
+                margin:       1,
+                filename:     `Modul_Ajar_${materi.replace(/\s+/g, '_')}.pdf`,
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true },
+                jsPDF:        { unit: 'cm', format: 'a4', orientation: 'portrait' }
+            };
+            html2pdf().set(opt).from(element).save();
+        }
+
+        async function fetchWithRetry(url, options, maxRetries = 5) {
+            let delays = [1000, 2000, 4000, 8000, 16000];
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.ok) return await response.json();
+                    await new Promise(r => setTimeout(r, delays[i]));
+                } catch (e) {
+                    if (i === maxRetries - 1) throw e;
+                    await new Promise(r => setTimeout(r, delays[i]));
+                }
+            }
+        }
+
+        async function generateModul() {
+            const materi = document.getElementById('materi').value;
+            if (!materi) return alert("Isi Materi!");
+
+            const btn = document.getElementById('btnGenerate');
+            const processing = document.getElementById('processing');
+            const result = document.getElementById('result');
+            
+            btn.disabled = true;
+            processing.classList.remove('hidden');
+            result.classList.add('hidden');
+
+            try {
+                const systemPrompt = `Anda adalah ahli kurikulum merdeka. Buat MODUL AJAR SD berformat JSON murni. 
+                FOKUS KHUSUS: 
+                - Gunakan istilah "Dimensi Profil Lulusan" (8 Dimensi) di bagian Informasi Umum.
+                - Sertakan elemen Mindful, Meaningful, Joyful dalam aktivitas.
+                - Jabarkan CP, TP, IPK secara detail.`;
+
+                const userQuery = `Buatlah MODUL AJAR SD.
+                Mapel: ${document.getElementById('mapel').value}
+                Materi: ${materi}
+                Jenjang: ${document.getElementById('kelasSemester').value}
+                Model: ${document.getElementById('modelBelajar').value}
+                Alokasi: ${document.getElementById('alokasiWaktu').value}
+                
+                WAJIB JSON:
+                {
+                  "info": { "cp": "", "profil_lulusan": "Sebutkan dimensi profil lulusan yang relevan dari 8 dimensi lulusan", "sarana": "", "target": "", "model": "" },
+                  "tujuan_lengkap": {
+                    "cp_detail": "Deskripsi CP",
+                    "tp": ["Daftar TP"],
+                    "ipk": ["Daftar Indikator/IPK"]
+                  },
+                  "komponen": {
+                    "asesmen_awal": "Instruksi asesmen diagnostik",
+                    "asesmen_formatif": "Teknik observasi/proses",
+                    "asesmen_sumatif": "Jenis tes akhir",
+                    "pemilik": "", "pemantik": []
+                  },
+                  "kegiatan_deep": {
+                    "pendahuluan": "Mindful & Interest",
+                    "inti": "Meaningful & Inquiry",
+                    "penutup": "Joyful & Action"
+                  },
+                  "pendukung": {
+                    "media": ["Daftar Media"],
+                    "sumber": ["Daftar Sumber"],
+                    "refleksi_guru": "",
+                    "refleksi_siswa": ""
+                  }
+                }`;
+
+                const data = await fetchWithRetry(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: userQuery }] }],
+                        systemInstruction: { parts: [{ text: systemPrompt }] },
+                        generationConfig: { responseMimeType: "application/json" }
+                    })
+                });
+
+                const rawAi = JSON.parse(data.candidates[0].content.parts[0].text.replace(/```json|```/g, ""));
+                renderModul(rawAi);
+                processing.classList.add('hidden');
+                result.classList.remove('hidden');
+            } catch (error) {
+                alert("Error: " + error.message);
+                processing.classList.add('hidden');
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        function renderModul(ai) {
+            const v = (id) => document.getElementById(id).value;
+            const html = `
+                <div class="text-center border-b-4 border-double border-black pb-4 mb-6">
+                    <h1 class="text-2xl font-black uppercase">Modul Ajar Kurikulum Merdeka</h1>
+                    <h2 class="text-lg font-bold">${v('namaSD')}</h2>
+                    <p class="text-xs">Tahun Pelajaran ${v('tahunPelajaran')}</p>
+                </div>
+
+                <div class="section-title">A. INFORMASI UMUM</div>
+                <table class="modul-table">
+                    <tr><td class="bg-slate-50 font-bold w-1/3">Penyusun / Mapel</td><td>${v('namaGuru')} / ${v('mapel')}</td></tr>
+                    <tr><td class="bg-slate-50 font-bold">Materi Utama</td><td class="font-bold text-indigo-700 uppercase">${v('materi')}</td></tr>
+                    <tr><td class="bg-slate-50 font-bold">Fase / Alokasi</td><td>${v('kelasSemester')} / ${v('alokasiWaktu')}</td></tr>
+                    <tr><td class="bg-slate-50 font-bold">Dimensi Profil Lulusan</td><td class="font-medium">${ai.info.profil_lulusan}</td></tr>
+                    <tr><td class="bg-slate-50 font-bold">Sarana & Target</td><td>${ai.info.sarana} | ${ai.info.target}</td></tr>
+                    <tr><td class="bg-slate-50 font-bold">Model Belajar</td><td>${v('modelBelajar')}</td></tr>
+                </table>
+
+                <div class="section-title">B. TUJUAN PEMBELAJARAN</div>
+                <div class="mb-4 text-xs">
+                    <p class="font-bold underline mb-1">Capaian Pembelajaran (CP):</p>
+                    <p class="italic mb-3">${ai.tujuan_lengkap.cp_detail}</p>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-3 bg-indigo-50 rounded border border-indigo-100">
+                            <p class="font-bold text-indigo-800 text-[10px] uppercase mb-1">Tujuan Pembelajaran (TP)</p>
+                            <ul class="list-disc pl-4">${ai.tujuan_lengkap.tp.map(t=>`<li>${t}</li>`).join('')}</ul>
+                        </div>
+                        <div class="p-3 bg-emerald-50 rounded border border-emerald-100">
+                            <p class="font-bold text-emerald-800 text-[10px] uppercase mb-1">Indikator (IPK)</p>
+                            <ul class="list-disc pl-4">${ai.tujuan_lengkap.ipk.map(i=>`<li>${i}</li>`).join('')}</ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-title">C. ASESMEN & PEMANTIK</div>
+                <div class="grid grid-cols-3 gap-2 mb-4">
+                    <div class="p-2 border border-slate-200 rounded text-[11px]">
+                        <p class="font-bold text-rose-700 uppercase mb-1">1. Asesmen Awal</p>
+                        <p>${ai.komponen.asesmen_awal}</p>
+                    </div>
+                    <div class="p-2 border border-slate-200 rounded text-[11px]">
+                        <p class="font-bold text-indigo-700 uppercase mb-1">2. Formatif</p>
+                        <p>${ai.komponen.asesmen_formatif}</p>
+                    </div>
+                    <div class="p-2 border border-slate-200 rounded text-[11px]">
+                        <p class="font-bold text-emerald-700 uppercase mb-1">3. Sumatif</p>
+                        <p>${ai.komponen.asesmen_sumatif}</p>
+                    </div>
+                </div>
+                <div class="p-3 bg-slate-50 rounded mb-4 italic text-sm">
+                    <strong>Pertanyaan Pemantik:</strong> ${ai.komponen.pemantik.join(' | ')}
+                </div>
+
+                <div class="page-break">
+                    <div class="section-title">D. AKTIVITAS PEMBELAJARAN (DEEP LEARNING)</div>
+                    <div class="space-y-4">
+                        <div class="p-4 border-l-4 border-rose-500 bg-rose-50">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="font-black text-[10px] uppercase text-rose-700 tracking-wider">Pendahuluan (Mindful & Interest)</span>
+                                <span class="badge-deep">DEEP INTEREST</span>
+                            </div>
+                            <div class="text-sm ai-content">${ai.kegiatan_deep.pendahuluan}</div>
+                        </div>
+
+                        <div class="p-4 border-l-4 border-indigo-500 bg-slate-50">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="font-black text-[10px] uppercase text-indigo-700 tracking-wider">Kegiatan Inti (Meaningful & Inquiry)</span>
+                                <span class="badge-deep">DEEP INQUIRY</span>
+                            </div>
+                            <div class="text-sm ai-content">${ai.kegiatan_deep.inti}</div>
+                        </div>
+
+                        <div class="p-4 border-l-4 border-emerald-500 bg-emerald-50">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="font-black text-[10px] uppercase text-emerald-700 tracking-wider">Penutup (Joyful & Action)</span>
+                                <span class="badge-deep">DEEP ACTION</span>
+                            </div>
+                            <div class="text-sm ai-content">${ai.kegiatan_deep.penutup}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 grid grid-cols-2 gap-6">
+                    <div>
+                        <div class="section-title">E. MEDIA & SUMBER</div>
+                        <div class="text-[11px] space-y-2">
+                            <p><strong>Media:</strong> ${ai.pendukung.media.join(', ')}</p>
+                            <p><strong>Sumber:</strong> ${ai.pendukung.sumber.join(', ')}</p>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="section-title">F. REFLEKSI</div>
+                        <div class="text-[11px] space-y-2 italic">
+                            <p><strong>Guru:</strong> ${ai.pendukung.refleksi_guru}</p>
+                            <p><strong>Siswa:</strong> ${ai.pendukung.refleksi_siswa}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-16 flex justify-between text-sm px-10">
+                    <div class="text-center">
+                        <p>Mengetahui,</p>
+                        <p class="mb-20">Kepala Sekolah</p>
+                        <p class="font-bold underline">( ........................................ )</p>
+                    </div>
+                    <div class="text-center">
+                        <p>${v('namaSD')}, ...................... 20...</p>
+                        <p class="mb-20">Guru Kelas</p>
+                        <p class="font-bold underline">${v('namaGuru')}</p>
+                    </div>
+                </div>
+            `;
+            document.getElementById('modulContent').innerHTML = html;
+        }
+    </script>
+</body>
+</html>
